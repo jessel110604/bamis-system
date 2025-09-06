@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenFit Member Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Dark theme for Sidebar & Header */
+            --bg-dark-sidebar: #1e1e1e; /* Darker background for sidebar */
+            --bg-dark-header: #282828; /* Slightly lighter dark for header */
+            --text-dark-sidebar: #e0e0e0; /* Light text for dark sidebar */
+            --text-dark-header: #f0f0f0; /* Lighter text for dark header */
+            --border-dark: #3a3a3a; /* Dark border for separation */
+
+            /* Light theme for Main Content Body */
+            --bg-light-content: #f4f7f6; /* Very light, almost white background */
+            --card-bg-light: #ffffff; /* Pure white cards for crispness */
+            --text-light-content-dark: #333333; /* Dark text on light background */
+            --text-light-content-muted: #666666; /* Muted text for secondary info */
+
+            /* Green Accents */
+            --green-main: #2ecc71; /* Vibrant green */
+            --green-hover: #27ae60; /* Darker green for hover */
+            --green-accent-light: rgba(46, 204, 113, 0.1); /* Very light green accent */
+            --green-accent-border: rgba(46, 204, 113, 0.4); /* Slightly stronger green for borders */
+
+            /* New Accent Colors for Charts/Variety */
+            --accent-blue: #3498db;
+            --accent-orange: #e67e22;
+            --accent-red: #e74c3c;
+            --accent-purple: #9b59b6;
+            --accent-teal: #1abc9c;
+
+
+            /* Shadows */
+            --box-shadow-dark: rgba(0, 0, 0, 0.3); /* For dark elements */
+            --box-shadow-light: rgba(0, 0, 0, 0.08); /* Lighter shadow for cards */
+            --box-shadow-hover: rgba(0, 0, 0, 0.15); /* Stronger shadow on card hover */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light-content); /* Overall body background */
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Sidebar Styles (Dark Theme) --- */
+        .sidebar {
+            width: 250px; /* Slightly reduced width */
+            background-color: var(--bg-dark-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 15px; /* Reduced horizontal padding */
+            border-right: 1px solid var(--border-dark);
+            box-shadow: 2px 0 10px var(--box-shadow-dark);
+            transition: width 0.3s ease-in-out;
+            color: var(--text-dark-sidebar); /* Default text color for sidebar */
+        }
+
+        .sidebar .logo {
+            color: var(--green-main);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 26px; /* Slightly smaller font */
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; /* Reduced gap */
+        }
+
+        .sidebar .logo i {
+            font-size: 30px; /* Slightly smaller icon */
+            color: var(--green-hover);
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* Reduced gap between nav items */
+        }
+
+        .sidebar nav a {
+            color: var(--text-dark-sidebar);
+            text-decoration: none;
+            padding: 12px 18px; /* Adjusted padding */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Reduced gap */
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+            font-weight: 500;
+            font-size: 15px; /* Slightly smaller font */
+        }
+
+        .sidebar nav a:hover {
+            background-color: var(--green-hover);
+            color: var(--text-dark-header); /* Brighter text on green hover */
+            transform: translateX(5px);
+        }
+
+        .sidebar nav a.active {
+            background-color: var(--green-main);
+            color: var(--text-dark-header);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .sidebar nav a i {
+            font-size: 18px; /* Slightly smaller icon */
+            width: 25px;
+            text-align: center;
+        }
+
+        /* --- Main Content Area (Light Theme) --- */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-light-content); /* Light theme background for main */
+        }
+
+        /* --- Header Styles (Dark Theme) --- */
+        .header {
+            background-color: var(--bg-dark-header);
+            padding: 15px 30px; /* Reduced padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dark);
+            box-shadow: 0 2px 8px var(--box-shadow-dark);
+            z-index: 10;
+            color: var(--text-dark-header); /* Default text color for header */
+        }
+
+        .header .left h1 {
+            font-size: 24px; /* Slightly smaller font */
+            color: var(--green-main);
+            font-weight: 600;
+        }
+
+        .header .center {
+            font-size: 14px; /* Slightly smaller font */
+            color: var(--text-dark-sidebar); /* Muted light color */
+            font-weight: 300;
+        }
+
+        .header .right {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Reduced gap */
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-dark-sidebar); /* Light color for icons */
+            font-size: 1.3rem; /* Slightly smaller icon */
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--green-main);
+            transform: translateY(-2px);
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 40px; /* Adjusted top */
+            background-color: var(--bg-dark-header); /* Dark background for dropdown */
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--box-shadow-dark);
+            overflow: hidden;
+            min-width: 160px; /* Reduced min-width */
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark-sidebar);
+            padding: 10px 18px; /* Adjusted padding */
+            display: block;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px; /* Slightly smaller font */
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--green-hover);
+            color: var(--text-dark-header);
+        }
+
+        /* --- Content Area (Light Theme) --- */
+        .content {
+            padding: 30px; /* Reduced overall content padding */
+            overflow-y: auto;
+            flex-grow: 1;
+            background-color: var(--bg-light-content); /* Light background for content */
+            color: var(--text-light-content-dark); /* Dark text for light content */
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Adjusted min-width for more flexibility and space */
+            gap: 25px; /* Reduced gap between cards for a tighter but still spacious feel */
+        }
+
+        .card {
+            background-color: var(--card-bg-light); /* Pure white background for cards */
+            padding: 20px; /* Reduced padding inside cards */
+            border-radius: 10px; /* Slightly smaller border radius */
+            box-shadow: 0 6px 15px var(--box-shadow-light); /* Lighter, subtle shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: var(--text-light-content-dark); /* Dark text inside cards */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--green-accent-light); /* Very subtle border */
+        }
+
+        .card:hover {
+            transform: translateY(-3px); /* Slightly less pronounced lift */
+            box-shadow: 0 10px 20px var(--box-shadow-hover); /* Enhanced shadow on hover */
+        }
+
+        .card h3 {
+            color: var(--green-main);
+            margin-bottom: 12px; /* Reduced margin */
+            font-size: 18px; /* Slightly smaller font */
+            font-weight: 600;
+            border-bottom: 2px solid var(--green-accent-border); /* Stronger green underline */
+            padding-bottom: 8px; /* Reduced padding */
+        }
+
+        .card p, .card ul {
+            font-size: 15px; /* Slightly smaller font for content */
+            line-height: 1.5; /* Adjusted line height for better spacing */
+            color: var(--text-light-content-muted); /* Muted text for general info */
+        }
+
+        .card strong {
+            color: var(--text-light-content-dark); /* Darker bold text for emphasis */
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px; /* Reduced margin */
+        }
+
+        .card ul li {
+            padding: 6px 0; /* Reduced padding */
+            border-bottom: 1px dotted rgba(0, 0, 0, 0.08); /* Lighter dotted separator */
+            display: flex; /* For icon alignment */
+            align-items: center;
+            gap: 8px; /* Reduced gap */
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card ul li i {
+            color: var(--green-main); /* Green icons in lists */
+            font-size: 1em; /* Slightly smaller icon */
+        }
+
+        /* Chart specific styles */
+        .chart-container {
+            position: relative;
+            height: 200px; /* Fixed height for charts - reduced */
+            margin-top: 15px; /* Reduced margin */
+        }
+
+        /* Calendar styles */
+        .calendar-card .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px; /* Reduced margin */
+            padding-bottom: 0; /* Override default header padding */
+            border-bottom: none; /* Override default header border */
+            box-shadow: none; /* Override default header shadow */
+        }
+
+        .calendar-card .header h4 {
+            color: var(--green-main);
+            font-size: 16px; /* Reduced font size */
+            margin: 0;
+        }
+
+        .calendar-nav-btn {
+            background: none;
+            border: none;
+            color: var(--green-main);
+            font-size: 1.1rem; /* Reduced font size */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .calendar-nav-btn:hover {
+            color: var(--green-hover);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.85em; /* Reduced font size */
+        }
+
+        .calendar-grid div {
+            padding: 6px 0; /* Reduced padding */
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .calendar-grid div:nth-child(7n) { /* No right border for last column */
+            border-right: none;
+        }
+        .calendar-grid div:nth-last-child(-n+7) { /* No bottom border for last row */
+            border-bottom: none;
+        }
+
+
+        .calendar-grid .day-name {
+            font-weight: 600;
+            color: var(--text-light-content-dark);
+            background-color: var(--green-accent-light);
+            border-radius: 4px;
+        }
+
+        .calendar-grid .day-number {
+            color: var(--text-light-content-muted);
+            font-weight: 500;
+        }
+
+        .calendar-grid .day-number.today {
+            background-color: var(--green-main);
+            color: var(--text-dark-header);
+            border-radius: 50%;
+            width: 28px; /* Reduced size */
+            height: 28px; /* Reduced size */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(46, 204, 113, 0.4);
+        }
+
+        .calendar-grid .day-number.has-event {
+            position: relative;
+            color: var(--accent-red); /* Mark event days with an accent color */
+            font-weight: 600;
+        }
+
+        .calendar-grid .day-number.has-event::after {
+            content: '';
+            display: block;
+            width: 4px; /* Reduced size */
+            height: 4px; /* Reduced size */
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 2px; /* Adjusted position */
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .calendar-grid .day-number.other-month {
+            color: #ccc;
+        }
+
+        /* Daily Schedule */
+        .schedule-list li {
+            justify-content: space-between;
+            font-size: 0.9em; /* Reduced font size */
+            padding: 8px 0; /* Reduced padding */
+        }
+
+        .schedule-list li .time {
+            font-weight: 600;
+            color: var(--green-main);
+            flex-shrink: 0;
+            margin-right: 8px; /* Reduced margin */
+        }
+
+        .schedule-list li .event-name {
+            color: var(--text-light-content-dark);
+        }
+
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 180px; /* Further reduced width */
+                padding: 20px 10px;
+            }
+            .sidebar .logo {
+                font-size: 22px;
+            }
+            .sidebar .logo i {
+                font-size: 26px;
+            }
+            .sidebar nav a {
+                padding: 10px 12px;
+                font-size: 13px;
+                gap: 10px;
+            }
+            .sidebar nav a i {
+                font-size: 16px;
+            }
+            .header {
+                padding: 12px 20px;
+            }
+            .header .left h1 {
+                font-size: 20px;
+            }
+            .header .center {
+                font-size: 13px;
+            }
+            .header .right {
+                gap: 15px;
+            }
+            .icon-btn {
+                font-size: 1.2rem;
+            }
+            .dropdown-content {
+                top: 35px;
+                min-width: 140px;
+            }
+            .dropdown-content a {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Adjusted min-width for more columns on medium screens */
+                gap: 20px;
+            }
+            .card {
+                padding: 18px;
+                border-radius: 8px;
+            }
+            .card h3 {
+                font-size: 16px;
+                margin-bottom: 10px;
+                padding-bottom: 6px;
+            }
+            .card p, .card ul {
+                font-size: 14px;
+            }
+            .card ul li {
+                padding: 5px 0;
+            }
+            .chart-container {
+                height: 180px;
+            }
+            .calendar-grid {
+                font-size: 0.8em;
+            }
+            .calendar-grid .day-number.today {
+                width: 24px;
+                height: 24px;
+                font-size: 0.9em;
+            }
+            .calendar-grid .day-number.has-event::after {
+                width: 3px;
+                height: 3px;
+                bottom: 1px;
+            }
+            .schedule-list li {
+                font-size: 0.85em;
+                padding: 6px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 10px 5px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-dark);
+                box-shadow: 0 2px 10px var(--box-shadow-dark);
+            }
+            .sidebar .logo {
+                display: none;
+            }
+            .sidebar nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3px;
+            }
+            .sidebar nav a {
+                padding: 6px 8px;
+                font-size: 11px;
+                gap: 5px;
+            }
+            .sidebar nav a span {
+                display: none;
+            }
+            .sidebar nav a i {
+                font-size: 16px;
+                width: auto;
+            }
+            .main {
+                height: auto;
+            }
+            .header {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px 15px;
+            }
+            .header .left h1 {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+            .header .center {
+                font-size: 12px;
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .header .right {
+                order: 2;
+                gap: 10px;
+            }
+            .icon-btn {
+                font-size: 1.1rem;
+            }
+            .dropdown-content {
+                top: 30px;
+            }
+            .content {
+                padding: 15px;
+                height: auto;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .card h3 {
+                font-size: 16px;
+            }
+            .chart-container {
+                height: 160px;
+            }
+            .calendar-grid {
+                font-size: 0.7em;
+            }
+            .calendar-grid .day-number.today {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        /* Animation for current datetime */
+        .header .center span {
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-dumbbell"></i> <span>GreenFit</span>
+        </div>
+        <nav>
+            <a href="#" class="active"><i class="fa fa-home"></i> <span>Dashboard</span></a>
+            <a href="#"><i class="fa fa-user"></i> <span>Profile</span></a>
+            <a href="#"><i class="fa fa-dumbbell"></i> <span>Workout</span></a>
+            <a href="#"><i class="fa fa-user-tie"></i> <span>Trainer</span></a>
+            <a href="#"><i class="fa fa-calendar-alt"></i> <span>Classes</span></a>
+            <a href="#"><i class="fa fa-chart-line"></i> <span>Progress</span></a>
+            <a href="#"><i class="fa fa-id-card"></i> <span>Membership</span></a>
+            <a href="#"><i class="fa fa-wallet"></i> <span>Payments</span></a>
+            <a href="#"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div class="left">
+                <h1>Dashboard</h1>
+            </div>
+            <div class="center">
+                <span id="datetime"></span>
+            </div>
+            <div class="right">
+                <button class="icon-btn"><i class="fa fa-envelope"></i></button>
+                <button class="icon-btn"><i class="fa fa-bell"></i></button>
+                <div class="user-dropdown">
+                    <button class="icon-btn" onclick="toggleDropdown()"><i class="fa fa-user-circle"></i></button>
+                    <div class="dropdown-content" id="userDropdown">
+                        <a href="#">Manage Account</a>
+                        <a href="#">Settings</a>
+                        <a href="#">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="grid">
+                <div class="card">
+                    <h3>Membership Status</h3>
+                    <p><strong>Status:</strong> Active</p>
+                    <p><strong>Expires:</strong> December 31, 2025</p>
+                    <p>Upgrade to Premium for exclusive benefits!</p>
+                </div>
+
+                <div class="card">
+                    <h3>Next Class</h3>
+                    <p><strong>Class:</strong> HIIT Training</p>
+                    <p><strong>Date:</strong> Thursday, July 31, 2025</p>
+                    <p><strong>Time:</strong> 6:00 PM - 7:00 PM</p>
+                    <p><strong>Location:</strong> Studio 3</p>
+                </div>
+
+                <div class="card">
+                    <h3>Your Trainer</h3>
+                    <p><strong>Name:</strong> Coach John</p>
+                    <p><strong>Specialty:</strong> Strength & Conditioning Specialist</p>
+                    <p><strong>Contact:</strong> <a href="mailto:john@greenfit.com">john@greenfit.com</a></p>
+                    <p><strong>Availability:</strong> Mon-Fri, 9 AM - 5 PM</p>
+                </div>
+
+                <div class="card">
+                    <h3>Today's Workout</h3>
+                    <ul>
+                        <li><i class="fas fa-running"></i> Warm-up: Treadmill (10 min)</li>
+                        <li><i class="fas fa-dumbbell"></i> Squats: 3 sets x 12 reps</li>
+                        <li><i class="fas fa-hand-rock"></i> Push-ups: 3 sets x 15 reps</li>
+                        <li><i class="fas fa-person-walking"></i> Plank: 60 seconds (2 sets)</li>
+                    </ul>
+                    <p>Remember to stay hydrated!</p>
+                </div>
+
+                <div class="card">
+                    <h3>Weight Progress (Last 6 Months)</h3>
+                    <div class="chart-container">
+                        <canvas id="weightProgressChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Activity Breakdown (This Week)</h3>
+                    <div class="chart-container">
+                        <canvas id="activityBreakdownChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card calendar-card">
+                    <h3>August 2025 Schedule</h3>
+                    <div class="header">
+                        <button class="calendar-nav-btn" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <h4 id="currentMonthYear">July 2025</h4>
+                        <button class="calendar-nav-btn" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        </div>
+                </div>
+
+                <div class="card">
+                    <h3>Today's Schedule</h3>
+                    <ul class="schedule-list">
+                        <li><span class="time">8:00 AM</span> <span class="event-name">Morning Cardio (Gym)</span></li>
+                        <li><span class="time">10:00 AM</span> <span class="event-name">Trainer Session with John</span></li>
+                        <li><span class="time">1:00 PM</span> <span class="event-name">Lunch - Meal Prep</span></li>
+                        <li><span class="time">6:00 PM</span> <span class="event-name">HIIT Class (Studio 3)</span></li>
+                    </ul>
+                    <p>Stay focused and hydrated!</p>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Progress</h3>
+                    <p><strong>Last Weigh-in:</strong> 75 kg (July 25, 2025)</p>
+                    <p><strong>Workout Streak:</strong> 5 days</p>
+                    <p><strong>Calories Burned (Today):</strong> 450 kcal</p>
+                </div>
+
+                <div class="card">
+                    <h3>Announcements</h3>
+                    <p><strong>Gym Closure:</strong> August 1st for maintenance.</p>
+                    <p><strong>New Class:</strong> Yoga for Beginners starting Aug 5th!</p>
+                    <p>Check your messages for more details.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Close the dropdown if the user clicks outside of it
+        window.onclick = function(event) {
+            if (!event.target.matches('.icon-btn')) {
+                const dropdowns = document.getElementsByClassName('dropdown-content');
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.style.display === 'block') {
+                        openDropdown.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            // Using Philippine timezone for display
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true,
+                timeZone: 'Asia/Manila' // Philippine Standard Time (PST)
+            };
+            document.getElementById('datetime').textContent = now.toLocaleString('en-US', options);
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // Initial call to display immediately
+
+
+        // --- Chart.js Data and Initialization ---
+        // Weight Progress Line Chart
+        const weightCtx = document.getElementById('weightProgressChart').getContext('2d');
+        const weightProgressChart = new Chart(weightCtx, {
+            type: 'line',
+            data: {
+                labels: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Weight (kg)',
+                    data: [80, 79, 78, 77, 76, 75],
+                    borderColor: 'rgb(46, 204, 113)', // green-main
+                    backgroundColor: 'rgba(46, 204, 113, 0.2)', // light green fill
+                    tension: 0.3, // smooth curves
+                    fill: true,
+                    pointBackgroundColor: 'rgb(46, 204, 113)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(46, 204, 113)',
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            color: '#666'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            color: '#666'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(46, 204, 113, 0.9)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        cornerRadius: 4,
+                        displayColors: false
+                    }
+                }
+            }
+        });
+
+        // Activity Breakdown Doughnut Chart
+        const activityCtx = document.getElementById('activityBreakdownChart').getContext('2d');
+        const activityBreakdownChart = new Chart(activityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Cardio', 'Strength', 'Flexibility', 'Rest'],
+                datasets: [{
+                    data: [30, 40, 15, 15], // Example percentages
+                    backgroundColor: [
+                        'rgb(46, 204, 113)', // green-main
+                        'rgb(52, 152, 219)', // accent-blue
+                        'rgb(230, 126, 34)', // accent-orange
+                        'rgb(149, 165, 166)' // light gray for rest
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%', // Make it a doughnut chart
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: '#666',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        cornerRadius: 4
+                    }
+                }
+            }
+        });
+
+        // --- Calendar Logic ---
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        const today = new Date();
+        const todayDay = today.getDate();
+        const todayMonth = today.getMonth();
+        const todayYear = today.getFullYear();
+
+        const events = {
+            // Example events for August 2025
+            '8-1-2025': 'Gym Closed',
+            '8-5-2025': 'New Yoga Class',
+            '8-15-2025': 'Trainer Session',
+            '8-22-2025': 'HIIT Class',
+        };
+
+        function renderCalendar(month, year) {
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthYear = document.getElementById('currentMonthYear');
+            calendarGrid.innerHTML = ''; // Clear previous days
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+            currentMonthYear.textContent = `${monthNames[month]} ${year}`;
+
+            // Add day names
+            dayNames.forEach(day => {
+                const dayNameDiv = document.createElement('div');
+                dayNameDiv.classList.add('day-name');
+                dayNameDiv.textContent = day;
+                calendarGrid.appendChild(dayNameDiv);
+            });
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const numDays = lastDay.getDate();
+            const startDayOfWeek = firstDay.getDay(); // 0 for Sunday, 1 for Monday, etc.
+
+            // Fill leading empty days
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('day-number', 'other-month');
+                calendarGrid.appendChild(emptyDiv);
+            }
+
+            // Fill days of the month
+            for (let day = 1; day <= numDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('day-number');
+                dayDiv.textContent = day;
+
+                // Mark today
+                if (day === todayDay && month === todayMonth && year === todayYear) {
+                    dayDiv.classList.add('today');
+                }
+
+                // Mark days with events
+                const eventKey = `${month + 1}-${day}-${year}`; // Month is 0-indexed, so add 1
+                if (events[eventKey]) {
+                    dayDiv.classList.add('has-event');
+                    dayDiv.title = events[eventKey]; // Add tooltip for event
+                }
+
+                calendarGrid.appendChild(dayDiv);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar(currentMonth, currentYear);
+        }
+
+        // Initial calendar render
+        renderCalendar(currentMonth, currentYear);
+    </script>
+</body>
+</html>

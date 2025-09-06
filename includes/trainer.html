@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenFit Trainer Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Dark theme for Sidebar & Header */
+            --bg-dark-sidebar: #1e1e1e; /* Darker background for sidebar */
+            --bg-dark-header: #282828; /* Slightly lighter dark for header */
+            --text-dark-sidebar: #e0e0e0; /* Light text for dark sidebar */
+            --text-dark-header: #f0f0f0; /* Lighter text for dark header */
+            --border-dark: #3a3a3a; /* Dark border for separation */
+
+            /* Light theme for Main Content Body */
+            --bg-light-content: #f4f7f6; /* Very light, almost white background */
+            --card-bg-light: #ffffff; /* Pure white cards for crispness */
+            --text-light-content-dark: #333333; /* Dark text on light background */
+            --text-light-content-muted: #666666; /* Muted text for secondary info */
+
+            /* Green Accents */
+            --green-main: #2ecc71; /* Vibrant green */
+            --green-hover: #27ae60; /* Darker green for hover */
+            --green-accent-light: rgba(46, 204, 113, 0.1); /* Very light green accent */
+            --green-accent-border: rgba(46, 204, 113, 0.4); /* Slightly stronger green for borders */
+
+            /* Trainer-specific Accents for Charts/Variety */
+            --trainer-blue: #3498db;
+            --trainer-orange: #f39c12;
+            --trainer-red: #e74c3c;
+            --trainer-purple: #9b59b6;
+            --trainer-teal: #1abc9c;
+            --trainer-gray: #bdc3c7;
+
+
+            /* Shadows */
+            --box-shadow-dark: rgba(0, 0, 0, 0.3); /* For dark elements */
+            --box-shadow-light: rgba(0, 0, 0, 0.08); /* Lighter shadow for cards */
+            --box-shadow-hover: rgba(0, 0, 0, 0.15); /* Stronger shadow on card hover */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light-content);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Sidebar Styles (Dark Theme) --- */
+        .sidebar {
+            width: 250px; /* Slightly reduced width */
+            background-color: var(--bg-dark-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 15px; /* Reduced horizontal padding */
+            border-right: 1px solid var(--border-dark);
+            box-shadow: 2px 0 10px var(--box-shadow-dark);
+            transition: width 0.3s ease-in-out;
+            color: var(--text-dark-sidebar);
+        }
+
+        .sidebar .logo {
+            color: var(--green-main);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 26px; /* Slightly smaller font */
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; /* Reduced gap */
+        }
+
+        .sidebar .logo i {
+            font-size: 30px; /* Slightly smaller icon */
+            color: var(--green-hover);
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* Reduced gap between nav items */
+        }
+
+        .sidebar nav a {
+            color: var(--text-dark-sidebar);
+            text-decoration: none;
+            padding: 12px 18px; /* Adjusted padding */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Reduced gap */
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+            font-weight: 500;
+            font-size: 15px; /* Slightly smaller font */
+        }
+
+        .sidebar nav a:hover {
+            background-color: var(--green-hover);
+            color: var(--text-dark-header);
+            transform: translateX(5px);
+        }
+
+        .sidebar nav a.active {
+            background-color: var(--green-main);
+            color: var(--text-dark-header);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .sidebar nav a i {
+            font-size: 18px; /* Slightly smaller icon */
+            width: 25px;
+            text-align: center;
+        }
+
+        /* --- Main Content Area (Light Theme) --- */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-light-content);
+        }
+
+        /* --- Header Styles (Dark Theme) --- */
+        .header {
+            background-color: var(--bg-dark-header);
+            padding: 15px 30px; /* Reduced padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dark);
+            box-shadow: 0 2px 8px var(--box-shadow-dark);
+            z-index: 10;
+            color: var(--text-dark-header);
+        }
+
+        .header .left h1 {
+            font-size: 24px; /* Slightly smaller font */
+            color: var(--green-main);
+            font-weight: 600;
+        }
+
+        .header .center {
+            font-size: 14px; /* Slightly smaller font */
+            color: var(--text-dark-sidebar);
+            font-weight: 300;
+        }
+
+        .header .right {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Reduced gap */
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-dark-sidebar);
+            font-size: 1.3rem; /* Slightly smaller icon */
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--green-main);
+            transform: translateY(-2px);
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 40px; /* Adjusted top */
+            background-color: var(--bg-dark-header);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--box-shadow-dark);
+            overflow: hidden;
+            min-width: 160px; /* Reduced min-width */
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark-sidebar);
+            padding: 10px 18px; /* Adjusted padding */
+            display: block;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px; /* Slightly smaller font */
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--green-hover);
+            color: var(--text-dark-header);
+        }
+
+        /* --- Content Area (Light Theme) --- */
+        .content {
+            padding: 30px; /* Reduced overall content padding */
+            overflow-y: auto;
+            flex-grow: 1;
+            background-color: var(--bg-light-content);
+            color: var(--text-light-content-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Adjusted min-width for more flexibility and space */
+            gap: 25px; /* Reduced gap between cards for a tighter but still spacious feel */
+        }
+
+        .card {
+            background-color: var(--card-bg-light);
+            padding: 20px; /* Reduced padding inside cards */
+            border-radius: 10px; /* Slightly smaller border radius */
+            box-shadow: 0 6px 15px var(--box-shadow-light); /* Lighter, subtle shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: var(--text-light-content-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--green-accent-light);
+        }
+
+        .card:hover {
+            transform: translateY(-3px); /* Slightly less pronounced lift */
+            box-shadow: 0 10px 20px var(--box-shadow-hover); /* Enhanced shadow on hover */
+        }
+
+        .card h3 {
+            color: var(--green-main);
+            margin-bottom: 12px; /* Reduced margin */
+            font-size: 18px; /* Slightly smaller font */
+            font-weight: 600;
+            border-bottom: 2px solid var(--green-accent-border);
+            padding-bottom: 8px; /* Reduced padding */
+        }
+
+        .card p, .card ul {
+            font-size: 15px; /* Slightly smaller font for content */
+            line-height: 1.5; /* Adjusted line height for better spacing */
+            color: var(--text-light-content-muted);
+        }
+
+        .card strong {
+            color: var(--text-light-content-dark);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .card ul li {
+            padding: 6px 0;
+            border-bottom: 1px dotted rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card ul li i {
+            color: var(--green-main);
+            font-size: 1em;
+        }
+
+        /* Trainer Specific Card Styles */
+        .stat-card {
+            text-align: center;
+            padding: 25px 20px; /* Reduced padding for stats */
+        }
+
+        .stat-card .stat-number {
+            font-size: 3rem; /* Reduced font size for large numbers */
+            font-weight: 700;
+            color: var(--green-main);
+            margin-bottom: 8px; /* Reduced margin */
+            line-height: 1;
+        }
+
+        .stat-card .stat-label {
+            font-size: 1rem; /* Reduced font size */
+            color: var(--text-light-content-dark);
+            font-weight: 500;
+        }
+
+        /* Chart specific styles */
+        .chart-container {
+            position: relative;
+            height: 200px; /* Fixed height for charts - reduced */
+            margin-top: 15px; /* Reduced margin */
+        }
+
+        /* Client List */
+        .client-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px; /* Reduced margin */
+        }
+
+        .client-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* Reduced gap */
+            padding: 8px 0; /* Reduced padding */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 14px; /* Reduced font size */
+        }
+
+        .client-list li:last-child {
+            border-bottom: none;
+        }
+
+        .client-list .client-avatar {
+            width: 35px; /* Reduced size */
+            height: 35px; /* Reduced size */
+            border-radius: 50%;
+            background-color: var(--green-accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-main);
+            font-weight: 600;
+            font-size: 1.1em; /* Reduced font size */
+            flex-shrink: 0;
+        }
+
+        .client-list .client-name {
+            font-weight: 600;
+            color: var(--text-light-content-dark);
+        }
+
+        .client-list .client-status {
+            margin-left: auto;
+            color: var(--text-light-content-muted);
+            font-size: 0.85em; /* Reduced font size */
+        }
+
+        .client-list .client-status.active {
+            color: var(--green-main);
+            font-weight: 500;
+        }
+
+        /* Full Calendar Styles */
+        .full-calendar-container {
+            flex: 1 1 100%; /* Take full width */
+            padding-top: 10px;
+        }
+
+        .full-calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px; /* Reduced margin */
+        }
+
+        .full-calendar-header h3 {
+            margin: 0;
+            color: var(--green-main);
+            font-size: 20px; /* Reduced font size */
+        }
+
+        .full-calendar-nav-btn {
+            background: none;
+            border: none;
+            color: var(--green-main);
+            font-size: 1.3rem; /* Reduced font size */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .full-calendar-nav-btn:hover {
+            color: var(--green-hover);
+        }
+
+        .full-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--card-bg-light);
+        }
+
+        .full-calendar-grid div {
+            padding: 10px 5px; /* Reduced padding */
+            border: 1px solid rgba(0,0,0,0.05);
+            min-height: 80px; /* Reduced height for content */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            font-size: 0.85em; /* Reduced font size */
+            overflow: hidden; /* Hide overflowing text */
+        }
+        .full-calendar-grid .day-name {
+            font-weight: 600;
+            color: var(--text-light-content-dark);
+            background-color: var(--green-accent-light);
+            text-align: center;
+            justify-content: center;
+            min-height: auto;
+            padding: 8px 5px; /* Reduced padding */
+        }
+        .full-calendar-grid .day-number {
+            font-weight: 600;
+            color: var(--text-light-content-dark);
+            position: absolute;
+            top: 4px; /* Adjusted position */
+            right: 6px; /* Adjusted position */
+            font-size: 1em; /* Reduced font size */
+        }
+        .full-calendar-grid .day-number.today {
+            color: var(--green-main);
+        }
+        .full-calendar-grid .day-number.other-month {
+            color: #ccc;
+        }
+
+        .full-calendar-event {
+            background-color: var(--trainer-blue);
+            color: var(--text-dark-header);
+            border-radius: 3px; /* Reduced border radius */
+            padding: 2px 5px; /* Reduced padding */
+            margin-top: 4px; /* Reduced margin */
+            font-size: 0.75em; /* Reduced font size */
+            line-height: 1.2; /* Adjusted line height */
+            width: calc(100% - 8px); /* Adjusted width */
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .full-calendar-event:hover {
+            background-color: var(--green-hover);
+        }
+        .full-calendar-event.class { background-color: var(--green-main); }
+        .full-calendar-event.pt-session { background-color: var(--trainer-blue); }
+        .full-calendar-event.meeting { background-color: var(--trainer-orange); }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 180px;
+                padding: 20px 10px;
+            }
+            .sidebar .logo {
+                font-size: 22px;
+            }
+            .sidebar .logo i {
+                font-size: 26px;
+            }
+            .sidebar nav a {
+                padding: 10px 12px;
+                font-size: 13px;
+                gap: 10px;
+            }
+            .sidebar nav a i {
+                font-size: 16px;
+            }
+            .header {
+                padding: 12px 20px;
+            }
+            .header .left h1 {
+                font-size: 20px;
+            }
+            .header .center {
+                font-size: 13px;
+            }
+            .header .right {
+                gap: 15px;
+            }
+            .icon-btn {
+                font-size: 1.2rem;
+            }
+            .dropdown-content {
+                top: 35px;
+                min-width: 140px;
+            }
+            .dropdown-content a {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 20px;
+            }
+            .card {
+                padding: 18px;
+                border-radius: 8px;
+            }
+            .card h3 {
+                font-size: 16px;
+                margin-bottom: 10px;
+                padding-bottom: 6px;
+            }
+            .card p, .card ul {
+                font-size: 14px;
+            }
+            .card ul li {
+                padding: 5px 0;
+            }
+            .stat-card .stat-number {
+                font-size: 2.5rem;
+            }
+            .stat-card .stat-label {
+                font-size: 0.9em;
+            }
+            .chart-container {
+                height: 180px;
+            }
+            .client-list li {
+                font-size: 13px;
+                padding: 6px 0;
+            }
+            .client-list .client-avatar {
+                width: 30px;
+                height: 30px;
+                font-size: 1em;
+            }
+            .full-calendar-grid div {
+                min-height: 70px;
+                font-size: 0.8em;
+            }
+            .full-calendar-grid .day-name {
+                padding: 6px 5px;
+            }
+            .full-calendar-event {
+                font-size: 0.7em;
+                padding: 1px 3px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 10px 5px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-dark);
+                box-shadow: 0 2px 10px var(--box-shadow-dark);
+            }
+            .sidebar .logo {
+                display: none;
+            }
+            .sidebar nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3px;
+            }
+            .sidebar nav a {
+                padding: 6px 8px;
+                font-size: 11px;
+                gap: 5px;
+            }
+            .sidebar nav a span {
+                display: none;
+            }
+            .sidebar nav a i {
+                font-size: 16px;
+                width: auto;
+            }
+            .main {
+                height: auto;
+            }
+            .header {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px 15px;
+            }
+            .header .left h1 {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+            .header .center {
+                font-size: 12px;
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+            .header .right {
+                order: 2;
+                gap: 10px;
+            }
+            .icon-btn {
+                font-size: 1.1rem;
+            }
+            .dropdown-content {
+                top: 30px;
+            }
+            .content {
+                padding: 15px;
+                height: auto;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .card h3 {
+                font-size: 16px;
+            }
+            .stat-card .stat-number {
+                font-size: 2.2rem;
+            }
+            .stat-card .stat-label {
+                font-size: 0.8em;
+            }
+            .chart-container {
+                height: 160px;
+            }
+            .client-list li {
+                font-size: 12px;
+                padding: 5px 0;
+            }
+            .client-list .client-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9em;
+            }
+            .full-calendar-grid {
+                font-size: 0.7em;
+            }
+            .full-calendar-grid div {
+                min-height: 60px;
+            }
+            .full-calendar-event {
+                font-size: 0.65em;
+                padding: 1px 2px;
+            }
+        }
+
+        /* Animation for current datetime */
+        .header .center span {
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-dumbbell"></i> <span>GreenFit</span>
+        </div>
+        <nav>
+            <a href="#" class="active"><i class="fa fa-home"></i> <span>Dashboard</span></a>
+            <a href="#"><i class="fa fa-users-rays"></i> <span>My Clients</span></a> <a href="#"><i class="fa fa-calendar-alt"></i> <span>My Schedule</span></a> <a href="#"><i class="fa fa-chart-line"></i> <span>Client Progress</span></a>
+            <a href="#"><i class="fa fa-clipboard-list"></i> <span>Workout Plans</span></a> <a href="#"><i class="fa fa-chalkboard-user"></i> <span>Classes Led</span></a> <a href="#"><i class="fa fa-cog"></i> <span>Settings</span></a>
+            <a href="#"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div class="left">
+                <h1>Trainer Command Center</h1> </div>
+            <div class="center">
+                <span id="datetime"></span>
+            </div>
+            <div class="right">
+                <button class="icon-btn"><i class="fa fa-envelope"></i></button>
+                <button class="icon-btn"><i class="fa fa-bell"></i></button>
+                <div class="user-dropdown">
+                    <button class="icon-btn" onclick="toggleDropdown()"><i class="fa fa-user-circle"></i></button>
+                    <div class="dropdown-content" id="userDropdown">
+                        <a href="#">Manage Account</a>
+                        <a href="#">Settings</a>
+                        <a href="#">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="grid">
+                <div class="card stat-card">
+                    <div class="stat-number" id="activeClientsCount">12</div>
+                    <div class="stat-label">Active Clients</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-number" id="sessionsTodayCount">4</div>
+                    <div class="stat-label">Sessions Today</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-number" id="upcomingClassesCount">2</div>
+                    <div class="stat-label">Upcoming Classes</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-number" id="newClientsLastMonth">3</div>
+                    <div class="stat-label">New Clients (Last Month)</div>
+                </div>
+
+                <div class="card">
+                    <h3>Today's Engagements</h3>
+                    <ul class="schedule-list">
+                        <li><span class="time">8:00 AM</span> <i class="fas fa-person-walking"></i> <span class="event-name">PT: Sarah M. (Strength)</span></li>
+                        <li><span class="time">10:00 AM</span> <i class="fas fa-running"></i> <span class="event-name">PT: Daniel R. (Cardio)</span></li>
+                        <li><span class="time">1:00 PM</span> <i class="fas fa-handshake"></i> <span class="event-name">Meeting: Gym Manager</span></li>
+                        <li><span class="time">3:00 PM</span> <i class="fas fa-users"></i> <span class="event-name">Group Class: Core Strength</span></li>
+                        <li><span class="time">6:00 PM</span> <i class="fas fa-fire"></i> <span class="event-name">PT: Emily B. (HIIT)</span></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Client Activity</h3>
+                    <ul class="client-list">
+                        <li>
+                            <div class="client-avatar">SM</div>
+                            <span class="client-name">Sarah M.</span>
+                            <span class="client-status active">Active</span>
+                        </li>
+                        <li>
+                            <div class="client-avatar">DR</div>
+                            <span class="client-name">Daniel R.</span>
+                            <span class="client-status">Paused</span>
+                        </li>
+                        <li>
+                            <div class="client-avatar">AK</div>
+                            <span class="client-name">Anna K.</span>
+                            <span class="client-status active">Active</span>
+                        </li>
+                         <li>
+                            <div class="client-avatar">EB</div>
+                            <span class="client-name">Emily B.</span>
+                            <span class="client-status active">Active</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Client Attendance Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Workout Plan Usage</h3>
+                    <div class="chart-container">
+                        <canvas id="workoutPlanChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card full-calendar-container">
+                    <div class="full-calendar-header">
+                        <button class="full-calendar-nav-btn" onclick="changeTrainerMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="trainerCurrentMonthYear">July 2025</h3>
+                        <button class="full-calendar-nav-btn" onclick="changeTrainerMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="full-calendar-grid" id="trainerCalendarGrid">
+                        </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.icon-btn')) {
+                const dropdowns = document.getElementsByClassName('dropdown-content');
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.style.display === 'block') {
+                        openDropdown.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true,
+                timeZone: 'Asia/Manila' // Philippine Standard Time (PST)
+            };
+            document.getElementById('datetime').textContent = now.toLocaleString('en-US', options);
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime(); // Initial call to display immediately
+
+
+        // --- Chart.js Data and Initialization ---
+
+        // Client Attendance Trend Bar Chart
+        const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+        new Chart(attendanceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Avg. Client Sessions/Day',
+                    data: [3.5, 4.2, 3.8, 4.5],
+                    backgroundColor: [
+                        'rgba(46, 204, 113, 0.8)', // green-main
+                        'rgba(52, 152, 219, 0.8)', // trainer-blue
+                        'rgba(243, 156, 18, 0.8)', // trainer-orange
+                        'rgba(26, 188, 156, 0.8)'  // trainer-teal
+                    ],
+                    borderColor: [
+                        'rgb(46, 204, 113)',
+                        'rgb(52, 152, 219)',
+                        'rgb(243, 156, 18)',
+                        'rgb(26, 188, 156)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5, // Max average sessions per day
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            color: '#666',
+                            stepSize: 1
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false // No vertical grid lines
+                        },
+                        ticks: {
+                            color: '#666'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        cornerRadius: 4,
+                        displayColors: true
+                    }
+                }
+            }
+        });
+
+        // Workout Plan Usage Pie Chart
+        const workoutPlanCtx = document.getElementById('workoutPlanChart').getContext('2d');
+        new Chart(workoutPlanCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Strength Training', 'HIIT', 'Yoga/Flexibility', 'Cardio'],
+                datasets: [{
+                    data: [40, 25, 20, 15], // Example percentages
+                    backgroundColor: [
+                        'rgb(46, 204, 113)', // green-main
+                        'rgb(155, 89, 182)', // trainer-purple
+                        'rgb(52, 152, 219)', // trainer-blue
+                        'rgb(230, 126, 34)'  // trainer-orange
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: '#666',
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        cornerRadius: 4
+                    }
+                }
+            }
+        });
+
+        // --- Trainer Calendar Logic ---
+        let trainerCurrentMonth = new Date().getMonth();
+        let trainerCurrentYear = new Date().getFullYear();
+        const trainerToday = new Date();
+        const trainerTodayDay = trainerToday.getDate();
+        const trainerTodayMonth = trainerToday.getMonth();
+        const trainerTodayYear = trainerToday.getFullYear();
+
+        const trainerEvents = {
+            // Example events for Trainer's July 2025 schedule (Month is 0-indexed)
+            '7-29-2025': [{ type: 'pt-session', name: 'Sarah M. (8 AM)' }, { type: 'pt-session', name: 'Daniel R. (10 AM)' }, { type: 'meeting', name: 'Gym Manager (1 PM)' }, { type: 'class', name: 'Core Strength (3 PM)' }, { type: 'pt-session', name: 'Emily B. (6 PM)' }],
+            '7-30-2025': [{ type: 'pt-session', name: 'John D. (9 AM)' }, { type: 'class', name: 'HIIT (12 PM)' }],
+            '7-31-2025': [{ type: 'pt-session', name: 'Maria L. (7 AM)' }, { type: 'pt-session', name: 'Alex K. (11 AM)' }, { type: 'class', name: 'Yoga (5 PM)' }],
+            '8-1-2025': [{ type: 'meeting', name: 'Gym Closure' }], // Example for next month
+            '8-5-2025': [{ type: 'class', name: 'New Yoga Class' }],
+        };
+
+        function renderTrainerCalendar(month, year) {
+            const calendarGrid = document.getElementById('trainerCalendarGrid');
+            const currentMonthYearElement = document.getElementById('trainerCurrentMonthYear');
+            calendarGrid.innerHTML = ''; // Clear previous days
+
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+            currentMonthYearElement.textContent = `${monthNames[month]} ${year}`;
+
+            // Add day names
+            dayNames.forEach(day => {
+                const dayNameDiv = document.createElement('div');
+                dayNameDiv.classList.add('day-name');
+                dayNameDiv.textContent = day;
+                calendarGrid.appendChild(dayNameDiv);
+            });
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const numDays = lastDay.getDate();
+            const startDayOfWeek = firstDay.getDay(); // 0 for Sunday, 1 for Monday, etc.
+
+            // Fill leading empty days
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('day-number', 'other-month');
+                calendarGrid.appendChild(emptyDiv);
+            }
+
+            // Fill days of the month
+            for (let day = 1; day <= numDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('calendar-day-cell'); // General class for day cells
+
+                const dayNumberSpan = document.createElement('span');
+                dayNumberSpan.classList.add('day-number');
+                dayNumberSpan.textContent = day;
+                dayDiv.appendChild(dayNumberSpan);
+
+                // Mark today
+                if (day === trainerTodayDay && month === trainerTodayMonth && year === trainerTodayYear) {
+                    dayNumberSpan.classList.add('today');
+                }
+
+                // Add events
+                const eventKey = `${month + 1}-${day}-${year}`; // Month is 0-indexed, so add 1
+                if (trainerEvents[eventKey]) {
+                    trainerEvents[eventKey].forEach(event => {
+                        const eventDiv = document.createElement('div');
+                        eventDiv.classList.add('full-calendar-event', event.type); // Add type for specific styling
+                        eventDiv.textContent = event.name;
+                        eventDiv.title = event.name; // Tooltip for full text
+                        dayDiv.appendChild(eventDiv);
+                    });
+                }
+
+                calendarGrid.appendChild(dayDiv);
+            }
+        }
+
+        function changeTrainerMonth(delta) {
+            trainerCurrentMonth += delta;
+            if (trainerCurrentMonth < 0) {
+                trainerCurrentMonth = 11;
+                trainerCurrentYear--;
+            } else if (trainerCurrentMonth > 11) {
+                trainerCurrentMonth = 0;
+                trainerCurrentYear++;
+            }
+            renderTrainerCalendar(trainerCurrentMonth, trainerCurrentYear);
+        }
+
+        // Initial calendar render for trainer
+        renderTrainerCalendar(trainerCurrentMonth, trainerCurrentYear);
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Weekly Schedule</title>
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #f1c40f;
+    }
+
+    header {
+      background-color: #1a1a1a;
+      padding: 20px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      color: #f1c40f;
+    }
+
+    .container {
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #111;
+      min-height: 100vh;
+    }
+
+    .calendar-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+    }
+
+    .sessions-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f1c40f;
+      color: #000;
+    }
+
+    .no-sessions {
+      padding: 15px;
+      text-align: center;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <i class="fas fa-calendar-week"></i>&nbsp;Trainer Weekly Schedule
+</header>
+
+<div class="container">
+  <div class="calendar-box">
+    <div id="calendar"></div>
+  </div>
+
+  <div class="sessions-box">
+    <h3>Upcoming Sessions Today</h3>
+    <div id="sessionDisplay"></div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const calendarEl = document.getElementById('calendar');
+
+    const events = [
+      { title: 'HIIT (Anna)', start: '2025-08-04T09:00:00', color: '#f1c40f' },
+      { title: 'Strength (Mark)', start: '2025-08-04T14:00:00', color: '#f39c12' },
+      { title: 'Cardio (Julia)', start: '2025-08-05T10:00:00', color: '#f1c40f' },
+      { title: 'Yoga (Sophia)', start: '2025-08-06T13:00:00', color: '#f39c12' },
+      { title: 'Bootcamp (Alex)', start: '2025-08-07T15:00:00', color: '#f1c40f' }
+    ];
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'timeGridWeek',
+      height: 'auto',
+      events: events,
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'timeGridWeek,dayGridMonth'
+      }
+    });
+
+    calendar.render();
+
+    // Display upcoming sessions today
+    const today = '2025-08-04'; // Replace with new Date().toISOString().slice(0, 10) for dynamic
+    const todaysSessions = events.filter(e => e.start.startsWith(today));
+    const display = document.getElementById('sessionDisplay');
+
+    if (todaysSessions.length === 0) {
+      display.innerHTML = `<div class="no-sessions">No more sessions for today.</div>`;
+    } else {
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Member</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>`;
+      todaysSessions.forEach(event => {
+        const time = new Date(event.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const [className, member] = event.title.split('(');
+        html += `
+          <tr>
+            <td>${className.trim()}</td>
+            <td>${member.replace(')', '').trim()}</td>
+            <td>${time}</td>
+          </tr>`;
+      });
+      html += `</tbody></table>`;
+      display.innerHTML = html;
+    }
+  });
+</script>
+
+</body>
+</html>

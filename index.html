@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green Pulse Fitness Gym</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --green: #32e685;
+      --dark-bg: #0e0e0e;
+      --light-dark: #1e1e1e;
+      --text-color: #f1f1f1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--light-dark);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    nav a {
+      color: var(--text-color);
+      margin-left: 2rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      background-image: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2rem;
+    }
+
+    .card {
+      background-color: var(--light-dark);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 255, 150, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--green);
+    }
+
+    .gallery {
+      padding: 3rem 2rem;
+    }
+
+    .gallery h2 {
+      text-align: center;
+      color: var(--green);
+      margin-bottom: 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    footer {
+      background-color: #121212;
+      padding: 2rem;
+      text-align: center;
+      color: #aaa;
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">💪 Green Pulse Gym</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Transform Your Body. Transform Your Life. 🏋️‍♂️</h1>
+    <p>Join Green Pulse Gym today and start your fitness journey with top-notch trainers, equipment, and motivation. Let's move together. 💚</p>
+  </section>
+
+  <section id="features" class="features">
+    <div class="card">
+      <i class="fas fa-dumbbell"></i>
+      <h3>Weight Training</h3>
+      <p>Build strength with world-class equipment and personalized plans.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-bolt"></i>
+      <h3>HIIT Sessions</h3>
+      <p>Burn calories fast with high-intensity interval training. 💥</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-person-running"></i>
+      <h3>Cardio Zone</h3>
+      <p>Feel the energy, run the distance, and boost your stamina. 🏃‍♀️</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-heart"></i>
+      <h3>Wellness Coaching</h3>
+      <p>Holistic health support for body and mind. 💆</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2>🏋️ Gym Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1571019613914-85f342c55f73" alt="Gym 1">
+      <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1" alt="Gym 2">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1" alt="Gym 3">
+      <img src="https://images.unsplash.com/photo-1600180758890-6f0e8502d980" alt="Gym 4">
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>📍 123 Fit Street, Wellness City</p>
+    <p>📞 +63 900 123 4567 | 📧 <a href="mailto:info@greenpulsegym.com">info@greenpulsegym.com</a></p>
+    <p>© 2025 Green Pulse Fitness Gym. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
